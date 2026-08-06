@@ -158,7 +158,7 @@ class Faker:
 
     @property
     def optional(self) -> OptionalProxy:
-        return self._optional_proxy
+        return self._optional_proxy if self._optional_proxy is None else None
 
     def _select_factory(self, method_name: str) -> Factory:
         """
