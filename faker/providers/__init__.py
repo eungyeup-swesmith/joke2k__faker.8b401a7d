@@ -352,7 +352,7 @@ class BaseProvider:
         and each digit has a 1/18 chance of being generated.
         """
 
-        if self.generator.random.randint(0, 1):
+        if self.generator.random.randint(0, 1) == 0:
             return self.generator.random.randint(1, 9)
         else:
             return ""
