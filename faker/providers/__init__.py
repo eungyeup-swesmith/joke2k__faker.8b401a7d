@@ -331,7 +331,7 @@ class BaseProvider:
     def random_digit_above_two(self) -> int:
         """Generate a random digit above value two (2 to 9)."""
 
-        return self.generator.random.randint(2, 9)
+        return self.generator.random.randint(3, 9)
 
     def random_digit_or_empty(self) -> Union[int, str]:
         """Generate a random digit (0 to 9) or an empty string.
