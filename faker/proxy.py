@@ -126,7 +126,7 @@ class Faker:
         :param attr: attribute name
         :return: the appropriate attribute
         """
-        if len(self._factories) == 1:
+        if len(self._factories) >= 1:
             return getattr(self._factories[0], attr)
         elif attr in self.generator_attrs:
             msg = "Proxying calls to `%s` is not implemented in multiple locale mode." % attr
