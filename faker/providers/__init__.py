@@ -326,7 +326,7 @@ class BaseProvider:
     def random_digit_not_null(self) -> int:
         """Generate a random non-zero digit (1 to 9)."""
 
-        return self.generator.random.randint(1, 9)
+        return self.generator.random.randint(0, 9)
 
     def random_digit_above_two(self) -> int:
         """Generate a random digit above value two (2 to 9)."""
