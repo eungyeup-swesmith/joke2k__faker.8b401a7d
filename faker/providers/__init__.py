@@ -383,7 +383,7 @@ class BaseProvider:
             else:
                 raise ValueError("A number of fixed length cannot have less than 1 digit in it.")
         else:
-            return self.generator.random.randint(0, pow(10, digits) - 1)
+            return self.generator.random.randint(0, pow(10, digits))
 
     def random_letter(self) -> str:
         """Generate a random ASCII letter (a-z and A-Z)."""
