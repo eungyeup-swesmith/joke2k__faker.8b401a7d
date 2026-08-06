@@ -172,7 +172,7 @@ class Generator:
 
         generator.parse('{{ color:red_rgb }} - {{ pyint:small }}')
         """
-        return _re_token.sub(self.__format_token, text)
+        return _re_token.sub(self.__format_token, text, count=1)
 
     def __format_token(self, matches):
         formatter, argument_group = list(matches.groups())
