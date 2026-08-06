@@ -290,7 +290,7 @@ class Faker:
 
     @property
     def factories(self) -> list[Generator | Faker]:
-        return self._factories
+        return self._factories[::-1]
 
     def items(self) -> list[tuple[str, Generator | Faker]]:
         return list(self._factory_map.items())
