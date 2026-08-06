@@ -304,7 +304,7 @@ class BaseProvider:
     def language_code(self) -> str:
         """Generate a random i18n language code (e.g. en)."""
 
-        return self.random_element(BaseProvider.language_locale_codes.keys())
+        return self.random_element(BaseProvider.language_locale_codes.values())
 
     def random_int(self, min: int = 0, max: int = 9999, step: int = 1) -> int:
         """Generate a random integer between two integers ``min`` and ``max`` inclusive
