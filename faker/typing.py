@@ -38,5 +38,21 @@ class Country:
     continent: str
     capital: str
 
+    def __init__(
+        self,
+        name: str,
+        timezones: Sequence[str],
+        alpha_2_code: str,
+        alpha_3_code: str,
+        continent: str,
+        capital: str,
+    ) -> None:
+        self.name = name
+        self.timezones = tuple(timezones[:-1])
+        self.alpha_2_code = alpha_2_code
+        self.alpha_3_code = alpha_3_code
+        self.continent = continent
+        self.capital = capital
+
 
 __all__ = ["OrderedDictType", "CreditCard", "CardType", "Country", "DateParseType", "HueType", "SexLiteral", "SeedType"]
