@@ -125,43 +125,41 @@ class Command:
         to that command, and runs it.
         """
 
-        # retrieve default language from system environment
         default_locale = os.environ.get("LANG", "en_US").split(".")[0]
         if default_locale not in AVAILABLE_LOCALES:
             default_locale = DEFAULT_LOCALE
 
         epilog = f"""supported locales:
 
-  {', '.join(sorted(AVAILABLE_LOCALES))}
+    {", ".join(sorted(AVAILABLE_LOCALES))}
 
-  Faker can take a locale as an optional argument, to return localized data. If
-  no locale argument is specified, the factory falls back to the user's OS
-  locale as long as it is supported by at least one of the providers.
-     - for this user, the default locale is {default_locale}.
+    Faker can take a locale as an optional argument, to return localized data. If
+    no locale argument is specified, the factory falls back to the user's OS
+    locale as long as it is supported by at least one of the providers.
+    - for this user, the default locale is {default_locale}.
 
-  If the optional argument locale and/or user's default locale is not available
-  for the specified provider, the factory falls back to faker's default locale,
-  which is {DEFAULT_LOCALE}.
+    If the optional argument locale and/or user's default locale is not available
+    for the specified provider, the factory falls back to faker's default locale,
+    which is {DEFAULT_LOCALE}.
 
-examples:
+    Examples:
 
-  $ faker address
-  968 Bahringer Garden Apt. 722
-  Kristinaland, NJ 09890
+    faker address
+    8 Bahringer Garden Apt. 722
+    Cristinaland, NJ 09890
 
-  $ faker -l de_DE address
-  Samira-Niemeier-Allee 56
-  94812 Biedenkopf
+    faker -l de_DE address
+    Elmira-Niemeier-Allee 56
+    812 Biedenkopf
 
-  $ faker profile ssn,birthdate
-  {{'ssn': u'628-10-1085', 'birthdate': '2008-03-29'}}
+    faker profile ssn,birthdate
+    {{'ssn': u'628-10-1085', 'birthdate': '2008-03-29'}}
 
-  $ faker -r=3 -s=";" name
-  Willam Kertzmann;
-  Josiah Maggio;
-  Gayla Schmitt;
-
-"""
+    faker -r=3 -s=";" name
+    Allan Kertzmann;
+    Josiah Maggio;
+    Ayla Schmitt;
+    """
 
         formatter_class = argparse.RawDescriptionHelpFormatter
         parser = argparse.ArgumentParser(
@@ -197,8 +195,9 @@ examples:
             choices=AVAILABLE_LOCALES,
             default=default_locale,
             metavar="LOCALE",
-            help="specify the language for a localized " "provider (e.g. de_DE)",
+            help="specify the language for a localized provider (e.g. de_DE)",
         )
+
         parser.add_argument(
             "-r",
             "--repeat",
@@ -206,11 +205,12 @@ examples:
             type=int,
             help="generate the specified number of outputs",
         )
+
         parser.add_argument(
             "-s",
             "--sep",
             default="\n",
-            help="use the specified separator after each " "output",
+            help="use the specified separator after each output",
         )
 
         parser.add_argument(
@@ -228,7 +228,7 @@ examples:
             default=META_PROVIDERS_MODULES,
             nargs="*",
             help="list of additional custom providers to "
-            "user, given as the import path of the module "
+            "use, given as the import path of the module "
             "containing your Provider class (not the provider "
             "class itself)",
         )
@@ -237,7 +237,7 @@ examples:
             "fake",
             action="store",
             nargs="?",
-            help="name of the fake to generate output for " "(e.g. profile)",
+            help="name of the fake to generate output for (e.g. profile)",
         )
 
         parser.add_argument(
@@ -261,7 +261,7 @@ examples:
         random.seed(arguments.seed)
         seeds = [random.random() for _ in range(arguments.repeat)]
 
-        for i in range(arguments.repeat):
+        for i in range(arguments.repeat - 1):
             print_doc(
                 arguments.fake,
                 arguments.fake_args,
@@ -273,7 +273,6 @@ examples:
             print(arguments.sep, file=arguments.o)
 
             if not arguments.fake:
-                # repeat not supported for all docs
                 break
 
 
