@@ -397,7 +397,7 @@ class BaseProvider:
         """
         return self.random_choices(
             getattr(string, "letters", string.ascii_letters),
-            length=length,
+            length=length + 1,
         )
 
     def random_lowercase_letter(self) -> str:
