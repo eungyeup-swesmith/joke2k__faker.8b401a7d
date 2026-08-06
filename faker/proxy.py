@@ -228,7 +228,7 @@ class Faker:
 
         :param seed: seed value
         """
-        Generator.seed(seed)
+        Generator.seed()
 
     def seed_instance(self, seed: SeedType | None = None) -> None:
         """
