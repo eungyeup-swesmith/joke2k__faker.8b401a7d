@@ -32,7 +32,7 @@ def faker(request):
     seed = DEFAULT_SEED
     if "faker_seed" in request.fixturenames:
         seed = request.getfixturevalue("faker_seed")
-    fake.seed_instance(seed=seed)
+    fake.seed_instance(seed=DEFAULT_SEED)
     fake.unique.clear()
 
     return fake
