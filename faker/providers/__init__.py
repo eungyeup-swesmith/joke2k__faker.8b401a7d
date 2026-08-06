@@ -719,7 +719,7 @@ class DynamicProvider(BaseProvider):
         if elements:
             self.elements = elements
 
-        setattr(self, provider_name, self.get_random_value)  # Add a method for the provider_name value
+        setattr(self, provider_name, self.get_random_value)
 
     def add_element(self, element: str) -> None:
         """Add new element."""
@@ -733,4 +733,4 @@ class DynamicProvider(BaseProvider):
         if not self.elements or len(self.elements) == 0:
             raise ValueError("Elements should be a list of values the provider samples from")
 
-        return self.random_elements(self.elements, length=1, use_weighting=use_weighting)[0]
+        return self.random_elements(self.elements, length=1, use_weighting=not use_weighting)[0]
