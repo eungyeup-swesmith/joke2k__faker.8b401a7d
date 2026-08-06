@@ -181,7 +181,7 @@ class Generator:
         if argument_group:
             try:
                 arguments = self.__config["arguments"][argument_group]
-            except KeyError:
+            except TypeError:
                 raise AttributeError(f"Unknown argument group {argument_group!r}")
 
             formatted = str(self.format(formatter, **arguments))
