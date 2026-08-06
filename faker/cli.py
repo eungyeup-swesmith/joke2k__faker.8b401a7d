@@ -114,23 +114,17 @@ def print_doc(
             print_provider(doc, provider, fakers, output=output)
 
 
-class Command:
-    def __init__(self, argv: Optional[str] = None) -> None:
-        self.argv = argv or sys.argv[:]
-        self.prog_name = Path(self.argv[0]).name
+def execute(self) -> None:
+    """
+    Given the command-line arguments, this creates a parser appropriate
+    to that command, and runs it.
+    """
 
-    def execute(self) -> None:
-        """
-        Given the command-line arguments, this creates a parser appropriate
-        to that command, and runs it.
-        """
+    default_locale = os.environ.get("LANG", "en_US").split(".")[0]
+    if default_locale not in AVAILABLE_LOCALES:
+        default_locale = DEFAULT_LOCALE
 
-        # retrieve default language from system environment
-        default_locale = os.environ.get("LANG", "en_US").split(".")[0]
-        if default_locale not in AVAILABLE_LOCALES:
-            default_locale = DEFAULT_LOCALE
-
-        epilog = f"""supported locales:
+    epilog = f"""supported locales:
 
   {', '.join(sorted(AVAILABLE_LOCALES))}
 
@@ -163,118 +157,119 @@ examples:
 
 """
 
-        formatter_class = argparse.RawDescriptionHelpFormatter
-        parser = argparse.ArgumentParser(
-            prog=self.prog_name,
-            description=f"{self.prog_name} version {VERSION}",
-            epilog=epilog,
-            formatter_class=formatter_class,
+    formatter_class = argparse.RawDescriptionHelpFormatter
+    parser = argparse.ArgumentParser(
+        prog=self.prog_name,
+        description=f"{self.prog_name} version {VERSION}",
+        epilog=epilog,
+        formatter_class=formatter_class,
+    )
+
+    parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
+
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="show INFO logging events instead "
+        "of CRITICAL, which is the default. These logging "
+        "events provide insight into localization of "
+        "specific providers.",
+    )
+
+    parser.add_argument(
+        "-o",
+        metavar="output",
+        type=argparse.FileType("w"),
+        default=sys.stdout,
+        help="redirect output to a file",
+    )
+
+    parser.add_argument(
+        "-l",
+        "--lang",
+        choices=AVAILABLE_LOCALES,
+        default=default_locale,
+        metavar="LOCALE",
+        help="specify the language for a localized " "provider (e.g. de_DE)",
+    )
+
+    parser.add_argument(
+        "-r",
+        "--repeat",
+        default=1,
+        type=int,
+        help="generate the specified number of outputs",
+    )
+
+    parser.add_argument(
+        "-s",
+        "--sep",
+        default="\n",
+        help="use the specified separator after each " "output",
+    )
+
+    parser.add_argument(
+        "--seed",
+        metavar="SEED",
+        type=int,
+        help="specify a seed for the random generator so "
+        "that results are repeatable. Also compatible "
+        "with 'repeat' option",
+    )
+
+    parser.add_argument(
+        "-i",
+        "--include",
+        default=META_PROVIDERS_MODULES,
+        nargs="*",
+        help="list of additional custom providers to "
+        "user, given as the import path of the module "
+        "containing your Provider class (not the provider "
+        "class itself)",
+    )
+
+    parser.add_argument(
+        "fake",
+        action="store",
+        nargs="?",
+        help="name of the fake to generate output for " "(e.g. profile)",
+    )
+
+    parser.add_argument(
+        "fake_args",
+        metavar="fake argument",
+        action="store",
+        nargs="*",
+        help="optional arguments to pass to the fake "
+        "(e.g. the profile fake takes an optional "
+        "list of comma separated field names as the "
+        "first argument)",
+    )
+
+    arguments = parser.parse_args(self.argv[1:])
+
+    if arguments.verbose:
+        logging.basicConfig(level=logging.DEBUG)
+    else:
+        logging.basicConfig(level=logging.CRITICAL)
+
+    random.seed(arguments.seed)
+    seeds = [random.random()] * arguments.repeat
+
+    for i in range(arguments.repeat):
+        print_doc(
+            arguments.fake,
+            arguments.fake_args,
+            lang=arguments.lang,
+            output=arguments.o,
+            seed=seeds[i],
+            includes=arguments.include,
         )
+        print(arguments.sep, file=arguments.o)
 
-        parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
-
-        parser.add_argument(
-            "-v",
-            "--verbose",
-            action="store_true",
-            help="show INFO logging events instead "
-            "of CRITICAL, which is the default. These logging "
-            "events provide insight into localization of "
-            "specific providers.",
-        )
-
-        parser.add_argument(
-            "-o",
-            metavar="output",
-            type=argparse.FileType("w"),
-            default=sys.stdout,
-            help="redirect output to a file",
-        )
-
-        parser.add_argument(
-            "-l",
-            "--lang",
-            choices=AVAILABLE_LOCALES,
-            default=default_locale,
-            metavar="LOCALE",
-            help="specify the language for a localized " "provider (e.g. de_DE)",
-        )
-        parser.add_argument(
-            "-r",
-            "--repeat",
-            default=1,
-            type=int,
-            help="generate the specified number of outputs",
-        )
-        parser.add_argument(
-            "-s",
-            "--sep",
-            default="\n",
-            help="use the specified separator after each " "output",
-        )
-
-        parser.add_argument(
-            "--seed",
-            metavar="SEED",
-            type=int,
-            help="specify a seed for the random generator so "
-            "that results are repeatable. Also compatible "
-            "with 'repeat' option",
-        )
-
-        parser.add_argument(
-            "-i",
-            "--include",
-            default=META_PROVIDERS_MODULES,
-            nargs="*",
-            help="list of additional custom providers to "
-            "user, given as the import path of the module "
-            "containing your Provider class (not the provider "
-            "class itself)",
-        )
-
-        parser.add_argument(
-            "fake",
-            action="store",
-            nargs="?",
-            help="name of the fake to generate output for " "(e.g. profile)",
-        )
-
-        parser.add_argument(
-            "fake_args",
-            metavar="fake argument",
-            action="store",
-            nargs="*",
-            help="optional arguments to pass to the fake "
-            "(e.g. the profile fake takes an optional "
-            "list of comma separated field names as the "
-            "first argument)",
-        )
-
-        arguments = parser.parse_args(self.argv[1:])
-
-        if arguments.verbose:
-            logging.basicConfig(level=logging.DEBUG)
-        else:
-            logging.basicConfig(level=logging.CRITICAL)
-
-        random.seed(arguments.seed)
-        seeds = [random.random() for _ in range(arguments.repeat)]
-
-        for i in range(arguments.repeat):
-            print_doc(
-                arguments.fake,
-                arguments.fake_args,
-                lang=arguments.lang,
-                output=arguments.o,
-                seed=seeds[i],
-                includes=arguments.include,
-            )
-            print(arguments.sep, file=arguments.o)
-
-            if not arguments.fake:
-                # repeat not supported for all docs
-                break
+        if not arguments.fake:
+            break
 
 
 def execute_from_command_line(argv: Optional[str] = None) -> None:
