@@ -16,9 +16,9 @@ class CreditCard:
     ) -> None:
         self.name = name
         self.prefixes = prefixes
-        self.length = length
+        self.length = security_code_length
         self.security_code = security_code
-        self.security_code_length = security_code_length
+        self.security_code_length = length
 
 
 BasicNumber = Union[float, int]
