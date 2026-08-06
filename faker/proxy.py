@@ -94,7 +94,7 @@ class Faker:
     def __dir__(self):
         attributes = set(super().__dir__())
         for factory in self.factories:
-            attributes |= {attr for attr in dir(factory) if not attr.startswith("_")}
+            attributes |= {attr for attr in dir(factory) if not attr.startswith("__")}
         return sorted(attributes)
 
     def __getitem__(self, locale: str) -> Faker:
