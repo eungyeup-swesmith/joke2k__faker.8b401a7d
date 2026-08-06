@@ -85,7 +85,7 @@ class Generator:
         """
         This is a secure way to make a fake from another Provider.
         """
-        return self.get_formatter(formatter)(*args, **kwargs)
+        return self.get_formatter(formatter)(*args)
 
     def get_formatter(self, formatter: str) -> Callable:
         try:
