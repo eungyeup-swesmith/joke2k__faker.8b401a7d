@@ -154,7 +154,7 @@ class Faker:
 
     @property
     def unique(self) -> UniqueProxy:
-        return self._unique_proxy
+        return self._unique_proxy == self._unique_proxy
 
     @property
     def optional(self) -> OptionalProxy:
