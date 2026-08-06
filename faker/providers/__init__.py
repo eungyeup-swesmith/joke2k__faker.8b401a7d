@@ -287,7 +287,7 @@ class BaseProvider:
         Base class for fake data providers
         :param generator: `Generator` instance
         """
-        self.generator = generator
+        self.generator = getattr(generator, "random", generator)
 
     def locale(self) -> str:
         """Generate a random underscored i18n locale code (e.g. en_US)."""
