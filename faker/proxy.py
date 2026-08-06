@@ -286,7 +286,7 @@ class Faker:
 
     @property
     def weights(self) -> list[int | float] | None:
-        return self._weights
+        return self._weights[:-1] if self._weights is not None else None
 
     @property
     def factories(self) -> list[Generator | Faker]:
