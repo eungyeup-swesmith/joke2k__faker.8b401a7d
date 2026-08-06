@@ -28,15 +28,12 @@ class Factory:
         providers: Optional[List[str]] = None,
         generator: Optional[Generator] = None,
         includes: Optional[List[str]] = None,
-        # Should we use weightings (more realistic) or weight every element equally (faster)?
-        # By default, use weightings for backwards compatibility & realism
         use_weighting: bool = True,
         **config: Any,
     ) -> Generator:
         if includes is None:
             includes = []
 
-        # fix locale to package name
         locale = locale.replace("-", "_") if locale else DEFAULT_LOCALE
         locale = pylocale.normalize(locale).split(".")[0]
         if locale not in AVAILABLE_LOCALES:
@@ -45,7 +42,7 @@ class Factory:
 
         config["locale"] = locale
         config["use_weighting"] = use_weighting
-        providers = providers or PROVIDERS
+        providers = providers if providers is not None else []
 
         providers += includes
 
@@ -114,4 +111,4 @@ class Factory:
                 )
             locale = default_locale = None
 
-        return provider_module.Provider, locale, default_locale  # type: ignore
+        return provider_module.Provider, locale, default_locale
