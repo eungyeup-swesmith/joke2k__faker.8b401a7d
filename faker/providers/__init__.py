@@ -298,7 +298,7 @@ class BaseProvider:
             + "_"
             + self.random_element(
                 BaseProvider.language_locale_codes[language_code],
-            )
+            ).lower()
         )
 
     def language_code(self) -> str:
