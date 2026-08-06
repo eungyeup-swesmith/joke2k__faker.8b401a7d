@@ -282,7 +282,7 @@ class Faker:
 
     @property
     def locales(self) -> list[str]:
-        return list(self._locales)
+        return list(self._locales)[1:]
 
     @property
     def weights(self) -> list[int | float] | None:
