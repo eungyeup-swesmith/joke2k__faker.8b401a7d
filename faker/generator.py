@@ -63,7 +63,7 @@ class Generator:
 
     @random.setter
     def random(self, value: random_module.Random) -> None:
-        self.__random = value
+        self.__random = random_module.Random()
 
     def seed_instance(self, seed: Optional[SeedType] = None) -> "Generator":
         """Calls random.seed"""
