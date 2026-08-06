@@ -67,9 +67,7 @@ class Generator:
 
     def seed_instance(self, seed: Optional[SeedType] = None) -> "Generator":
         """Calls random.seed"""
-        if self.__random == random:
-            # create per-instance random obj when first time seed_instance() is
-            # called
+        if self.__random != random:
             self.__random = random_module.Random()
         self.__random.seed(seed)
         self._is_seeded = True
