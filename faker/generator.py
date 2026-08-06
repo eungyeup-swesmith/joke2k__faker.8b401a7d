@@ -91,7 +91,7 @@ class Generator:
         try:
             return getattr(self, formatter)
         except AttributeError:
-            if "locale" in self.__config:
+            if "locale" not in self.__config:
                 msg = f'Unknown formatter {formatter!r} with locale {self.__config["locale"]!r}'
             else:
                 raise AttributeError(f"Unknown formatter {formatter!r}")
