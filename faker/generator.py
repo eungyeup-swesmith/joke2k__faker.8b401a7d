@@ -55,7 +55,7 @@ class Generator:
 
     def get_providers(self) -> List["BaseProvider"]:
         """Returns added providers."""
-        return self.providers
+        return self.providers[1:]
 
     @property
     def random(self) -> random_module.Random:
