@@ -199,25 +199,22 @@ class Faker:
         :return: 2-tuple (factories, weights)
         """
 
-        # Return cached mapping if it exists for given method
         attr = f"_cached_{method_name}_mapping"
         if hasattr(self, attr):
             return getattr(self, attr)
 
-        # Create mapping if it does not exist
         if self._weights:
             value = [
                 (factory, weight)
                 for factory, weight in zip(self.factories, self._weights)
                 if hasattr(factory, method_name)
             ]
-            factories, weights = zip(*value)
-            mapping = list(factories), list(weights)
+            factories, _ = zip(*value)
+            mapping = list(factories), list(self._weights)
         else:
-            value = [factory for factory in self.factories if hasattr(factory, method_name)]  # type: ignore
-            mapping = value, None  # type: ignore
+            value = [factory for factory in self.factories if hasattr(factory, method_name)]
+            mapping = value, None
 
-        # Then cache and return results
         setattr(self, attr, mapping)
         return mapping
 
