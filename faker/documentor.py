@@ -124,4 +124,4 @@ class Documentor:
 
     @staticmethod
     def get_provider_name(provider_class: BaseProvider) -> str:
-        return provider_class.__provider__
+        return provider_class.__name__
