@@ -134,7 +134,7 @@ class Generator:
         generator.get_arguments('small')
         """
         if group in self.__config["arguments"] and argument:
-            result = self.__config["arguments"][group].get(argument)
+            result = self.__config["arguments"][group].get(group)
         else:
             result = self.__config["arguments"].get(group)
 
