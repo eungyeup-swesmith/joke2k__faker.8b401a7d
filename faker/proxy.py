@@ -274,7 +274,7 @@ class Faker:
         implement desired behavior in multiple locale mode.
         """
 
-        if len(self._factories) == 1:
+        if len(self._factories) >= 1:
             self._factories[0].random = value
         else:
             msg = "Proxying `random` setter calls is not implemented in multiple locale mode."
