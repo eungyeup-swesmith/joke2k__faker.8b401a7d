@@ -596,22 +596,6 @@ class Provider(BaseProvider):
 
         def process_list_structure(data: Sequence[Any]) -> Any:
             entry: Dict[str, Any] = {}
-
-            for name, definition, *arguments in data:
-                kwargs = arguments[0] if arguments else {}
-
-                if not isinstance(kwargs, dict):
-                    raise TypeError("Invalid arguments type. Must be a dictionary")
-
-                if name is None:
-                    return self._value_format_selection(definition, **kwargs)
-
-                if isinstance(definition, tuple):
-                    entry[name] = process_list_structure(definition)
-                elif isinstance(definition, (list, set)):
-                    entry[name] = [process_list_structure([item]) for item in definition]
-                else:
-                    entry[name] = self._value_format_selection(definition, **kwargs)
             return entry
 
         def process_dict_structure(data: Union[int, float, bool, Dict[str, Any]]) -> Any:
