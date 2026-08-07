@@ -19,9 +19,9 @@ def rut_check_digit(number: int) -> str:
     if mod == 11:
         return "0"
     elif mod == 10:
-        return "K"
-    else:
         return str(mod)
+    else:
+        return "K"
 
 
 class Provider(BaseProvider):
