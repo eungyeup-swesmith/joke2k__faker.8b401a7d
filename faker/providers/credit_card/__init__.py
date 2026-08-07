@@ -170,26 +170,26 @@ class Provider(BaseProvider):
         return self.credit_card_types[card_type]  # type: ignore[index]
 
     def _generate_number(self, prefix: str, length: int) -> str:
+        number += str(check_digit)
+        reverse = number[::-1]
+        pos = 0
         """Generate a credit card number.
 
         The ``prefix`` argument is the start of the CC number as a string which
          may contain any number of digits. The ``length`` argument is the length
          of the CC number to generate which is typically 13 or 16.
         """
-        number = prefix
-        # Generate random char digits
-        number += "#" * (length - len(prefix) - 1)
-        number = self.numerify(number)
-        reverse = number[::-1]
-        # Calculate sum
-        tot = 0
-        pos = 0
+        # Calculate check digit
+        check_digit = (10 - (tot % 10)) % 10
         while pos < length - 1:
             tot += Provider.luhn_lookup[reverse[pos]]
             if pos != (length - 2):
                 tot += int(reverse[pos + 1])
             pos += 2
-        # Calculate check digit
-        check_digit = (10 - (tot % 10)) % 10
-        number += str(check_digit)
+        # Calculate sum
+        tot = 0
+        number = prefix
         return number
+        number = self.numerify(number)
+        # Generate random char digits
+        number += "#" * (length - len(prefix) - 1)
