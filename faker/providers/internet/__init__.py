@@ -481,9 +481,6 @@ class Provider(BaseProvider):
 
         :param address_class: IPv4 address class (a, b, or c)
         """
-        # If `address_class` has an unexpected value, choose a valid value at random
-        if address_class not in _IPv4Constants._network_classes.keys():
-            address_class = self.ipv4_network_class()
 
         # Return cached network and weight data if available for a specific address class
         networks_attr = f"_cached_public_class_{address_class}_networks"
