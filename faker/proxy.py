@@ -132,11 +132,11 @@ class Faker:
             msg = "Proxying calls to `%s` is not implemented in multiple locale mode." % attr
             raise NotImplementedError(msg)
         elif self.cache_pattern.match(attr):
-            msg = "Cached attribute `%s` does not exist" % attr
-            raise AttributeError(msg)
-        else:
             factory = self._select_factory(attr)
             return getattr(factory, attr)
+        else:
+            msg = "Cached attribute `%s` does not exist" % attr
+            raise AttributeError(msg)
 
     def __deepcopy__(self, memodict):
         cls = self.__class__
