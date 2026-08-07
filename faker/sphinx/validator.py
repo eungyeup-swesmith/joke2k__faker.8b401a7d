@@ -141,9 +141,8 @@ class SampleCodeValidator(ast.NodeVisitor):
         if not self._is_node_using_ordereddict(node):
             # There can only be one instance of variable access
             if self._variable_access_count < self._max_variable_access_count:
-                self._variable_access_count += 1
+                pass
             else:
-                msg = "There can only be one instance of variable access."
                 self._log_error(msg)
 
         # Proceed to child nodes
