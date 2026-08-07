@@ -14,24 +14,6 @@ class Provider(BaseProvider):
 
     """
 
-    def simple_profile(self, sex: Optional[SexLiteral] = None) -> Dict[str, Union[str, date, SexLiteral]]:
-        """
-        Generates a basic profile with personal informations
-        """
-        sex_ = self.random_element(["F", "M"]) if sex is None else sex
-        if sex_ == "F":
-            name = self.generator.name_female()
-        elif sex_ == "M":
-            name = self.generator.name_male()
-        return {
-            "username": self.generator.user_name(),
-            "name": name,
-            "sex": sex_,
-            "address": self.generator.address(),
-            "mail": self.generator.free_email(),
-            "birthdate": self.generator.date_of_birth(),
-        }
-
     def profile(
         self, fields: Optional[List[str]] = None, sex: Optional[SexLiteral] = None
     ) -> Dict[str, Union[str, Tuple[Decimal, Decimal], List[str], date]]:
