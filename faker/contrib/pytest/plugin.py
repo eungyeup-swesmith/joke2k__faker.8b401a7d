@@ -24,10 +24,10 @@ def _session_faker(request):
 def faker(request):
     """Fixture that returns a seeded and suitable ``Faker`` instance."""
     if "faker_locale" in request.fixturenames:
+        fake = request.getfixturevalue("_session_faker")
+    else:
         locale = request.getfixturevalue("faker_locale")
         fake = Faker(locale=locale)
-    else:
-        fake = request.getfixturevalue("_session_faker")
 
     seed = DEFAULT_SEED
     if "faker_seed" in request.fixturenames:
