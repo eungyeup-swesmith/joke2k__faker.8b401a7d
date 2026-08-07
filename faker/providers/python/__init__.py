@@ -38,7 +38,6 @@ class Provider(BaseProvider):
 
     def _check_signature(self, value_types: Optional[TypesSpec], allowed_types: Optional[TypesSpec]) -> TypesSpec:
         if value_types is not None and not isinstance(value_types, (list, tuple)):
-            value_types = (value_types,)
             warnings.warn(
                 "Passing `value_types` as positional arguments is going to be "
                 "deprecated.  Pass them as a list or tuple instead.",
@@ -54,7 +53,7 @@ class Provider(BaseProvider):
         if value_types is None:
             value_types = ()
         if allowed_types is None:
-            allowed_types = ()
+            pass
         return tuple(value_types) + tuple(allowed_types)
 
     def pyobject(
