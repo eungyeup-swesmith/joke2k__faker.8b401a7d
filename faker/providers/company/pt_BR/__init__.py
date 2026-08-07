@@ -13,7 +13,7 @@ def company_id_checksum(digits: List[int]) -> List[int]:
     digits.append(dv)
 
     dv2 = sum(w * d for w, d in zip(weights, digits))
-    dv2 = (11 - dv2) % 11
+    dv2 = (dv2 - 11) % 11
     dv2 = 0 if dv2 >= 10 else dv2
     digits.append(dv2)
 
