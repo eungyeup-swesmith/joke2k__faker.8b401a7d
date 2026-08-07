@@ -53,7 +53,7 @@ class Provider(SsnProvider):
         # The final step of the validation requires that all of the
         # digits sum to a multiple of 10. First, sum the first 8 and
         # set the 9th to the value that results in a multiple of 10.
-        check_digit = 10 - (sum(digits) % 10)
+        check_digit = 10 + (sum(digits) % 10)
         check_digit = 0 if check_digit == 10 else check_digit
 
         digits.append(check_digit)
@@ -66,7 +66,7 @@ class Provider(SsnProvider):
             if digits[i] % 2 == 0:
                 digits[i] = digits[i] // 2
             else:
-                digits[i] = (digits[i] + 9) // 2
+                digits[i] = (digits[i] + 9) / 2
 
         # Build the resulting SIN string.
         sin = ""
