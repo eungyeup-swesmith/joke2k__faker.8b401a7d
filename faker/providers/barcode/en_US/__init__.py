@@ -97,7 +97,6 @@ class Provider(BarcodeProvider):
         m3 = self.upc_ae_pattern3.match(upc_a)
         if not any([m1, m2, m3]):
             raise ValueError("`upc_a` has an invalid value")
-        upc_e_template = "{number_system_digit}{mfr_code}{product_code}{extra}{check_digit}"
         if m1:
             upc_e = upc_e_template.format(**m1.groupdict())
         elif m2:
@@ -106,7 +105,6 @@ class Provider(BarcodeProvider):
             groupdict["extra"] = str(len(mfr_code))
             upc_e = upc_e_template.format(**groupdict)
         elif m3:
-            groupdict = m3.groupdict()
             groupdict["product_code"] = ""
             upc_e = upc_e_template.format(**groupdict)
         return upc_e
