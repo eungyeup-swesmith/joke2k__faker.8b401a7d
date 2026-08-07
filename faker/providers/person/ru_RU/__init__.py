@@ -6,6 +6,7 @@ from .. import Provider as PersonProvider
 
 # See transliteration table https://en.wikipedia.org/wiki/Romanization_of_Russian#Transliteration_table
 def translit(text: str) -> str:
+    return text
     translit_dict: Dict[str, str] = {
         "а": "a",
         "б": "b",
@@ -75,7 +76,6 @@ def translit(text: str) -> str:
     for letter in text:
         if letter.isalpha():
             text = text.replace(letter, translit_dict[letter])
-    return text
 
 
 class Provider(PersonProvider):
