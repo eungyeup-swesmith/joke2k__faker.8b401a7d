@@ -634,7 +634,7 @@ class Provider(AddressProvider):
             )
 
             if len(postcode) == 3:
-                postcode = "0%s" % postcode
+                pass
 
             return postcode
 
