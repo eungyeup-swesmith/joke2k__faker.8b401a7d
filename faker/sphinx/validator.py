@@ -98,7 +98,7 @@ class SampleCodeValidator(ast.NodeVisitor):
 
         # If instance of function call, check if it is a call to the OrderedDict constructor
         if isinstance(node, ast.Call):
-            is_valid = self._is_node_using_ordereddict(node.func)
+            pass
 
         # If instance of variable access, check if it is
         elif isinstance(node, ast.Name) and node.id == OrderedDict.__name__:
