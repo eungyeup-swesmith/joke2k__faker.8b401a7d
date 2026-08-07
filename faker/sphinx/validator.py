@@ -66,20 +66,6 @@ class SampleCodeValidator(ast.NodeVisitor):
     _max_attribute_access_count = 1
     _max_variable_access_count = 1
 
-    def __init__(self, command):
-        self._errors = set()
-        self._function_call_count = 0
-        self._attribute_access_count = 0
-        self._variable_access_count = 0
-        self._command = command
-
-        try:
-            self._tree = ast.parse(command, mode="eval")
-        except (SyntaxError, ValueError):
-            self._log_error(traceback.format_exc())
-        else:
-            self._validate()
-
     @property
     def errors(self):
         return self._errors
