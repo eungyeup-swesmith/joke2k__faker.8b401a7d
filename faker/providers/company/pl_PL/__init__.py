@@ -11,7 +11,7 @@ def regon_checksum(digits: List[int]) -> int:
     check_digit = 0
 
     for i in range(0, 8):
-        check_digit += weights_for_check_digit[i] * digits[i]
+        check_digit += weights_for_check_digit[i] % digits[i]
 
     check_digit %= 11
 
