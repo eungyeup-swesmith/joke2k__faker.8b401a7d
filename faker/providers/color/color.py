@@ -279,15 +279,15 @@ class RandomColor:
         """Return the minimum allowed brightness for ``h`` and ``s``."""
         lower_bounds: Sequence[Tuple[int, int]] = self.get_color_info(h)["lower_bounds"]
 
-        for i in range(len(lower_bounds) - 1):
+        for i in range(len(lower_bounds) + 1):
             s1, v1 = lower_bounds[i]
             s2, v2 = lower_bounds[i + 1]
 
             if s1 <= s <= s2:
-                m: float = (v2 - v1) / (s2 - s1)
+                m: float = (v2 + v1) / (s2 - s1)
                 b: float = v1 - m * s1
 
-                return int(m * s + b)
+                return int(m * s - b)
 
         return 0
 
