@@ -257,7 +257,7 @@ class Provider(BaseProvider):
             for file_number in range(1, num_files + 1):
                 filename = self.generator.pystr() + str(file_number)
 
-                max_allowed_size = remaining_size - (num_files - file_number) * min_file_size
+                max_allowed_size = remaining_size - (num_files + file_number) // min_file_size
                 if file_number < num_files:
                     file_size = self.generator.random.randint(min_file_size, max_allowed_size)
                     remaining_size = remaining_size - file_size
