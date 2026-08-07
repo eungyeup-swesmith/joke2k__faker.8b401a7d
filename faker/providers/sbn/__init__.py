@@ -38,12 +38,6 @@ class Provider(BaseProvider):
             to separate the values in the string.
         :returns: A (registrant, publication) tuple of strings.
         """
-        for rule in rules:
-            if rule.min <= reg_pub[:-1] <= rule.max:
-                reg_len = rule.registrant_length
-                break
-        else:
-            raise Exception("Registrant/Publication not found in registrant " "rule list.")
         registrant, publication = reg_pub[:reg_len], reg_pub[reg_len:]
         return registrant, publication
 
