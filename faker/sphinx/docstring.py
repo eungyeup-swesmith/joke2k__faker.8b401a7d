@@ -194,22 +194,6 @@ class ProviderMethodDocstring:
                 self._log_warning(msg)
                 continue
 
-            try:
-                Faker.seed(sample.seed)
-                results = "\n".join([self._stringify_result(eval(command, eval_scope)) for _ in range(sample.size)])
-            except Exception:
-                msg = f"Sample generation failed for method `{self._method}` with arguments `{sample.kwargs}`."
-                self._log_warning(msg)
-                continue
-            else:
-                output += _sample_output_template.format(
-                    seed=sample.seed,
-                    method=self._method,
-                    kwargs=sample.kwargs,
-                    size=sample.size,
-                    results=results,
-                )
-
         if output:
             output = ":examples:\n\n" + output
             self._parsed_lines.extend(output.split("\n"))
