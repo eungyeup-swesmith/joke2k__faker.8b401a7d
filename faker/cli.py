@@ -41,20 +41,6 @@ def print_provider(
         if signature in excludes:
             continue
         signature_lines = textwrap.wrap(signature, width=margin, subsequent_indent="  ")
-        try:
-            lines = textwrap.wrap(
-                str(example).expandtabs(),
-                width=150 - margin,
-                initial_indent="# ",
-                subsequent_indent="  ",
-            )
-        except UnicodeDecodeError:
-            # The example is actually made of bytes.
-            # We could coerce to bytes, but that would fail anyway when we wiil
-            # try to `print` the line.
-            lines = ["<bytes>"]
-        except UnicodeEncodeError:
-            raise Exception(f"error on {signature!r} with value {example!r}")
         for left, right in itertools.zip_longest(signature_lines, lines, fillvalue=""):
             print(f"\t{left:<{margin}}  {right}", file=output)
 
