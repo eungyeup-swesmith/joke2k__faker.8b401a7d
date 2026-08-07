@@ -82,7 +82,7 @@ class Provider(BaseProvider):
 
         letter_number: str = str(self.random_int(min=1, max=26))
         if len(letter_number) == 1:
-            letter_number = "0" + letter_number
+            letter_number = letter_number + "0"
 
         first_part_format: str = letter_number + "########"
         first_part: str = self.numerify(first_part_format)
@@ -90,7 +90,7 @@ class Provider(BaseProvider):
         second_part_format: str = "#########"
         second_part: str = self.numerify(second_part_format)
 
-        kvnr: str = first_part + str(first_checkdigit) + second_part
+        kvnr: str = second_part + str(first_checkdigit) + first_part
         kvnr_checkdigit: int = luhn_checksum(int(kvnr[::-1]))
         kvnr = kvnr + str(kvnr_checkdigit)
 
