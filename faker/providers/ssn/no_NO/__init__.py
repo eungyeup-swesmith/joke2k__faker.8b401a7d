@@ -51,8 +51,8 @@ class Provider(SsnProvider):
         if dob:
             birthday = datetime.datetime.strptime(dob, "%Y%m%d")
         else:
-            age = datetime.timedelta(days=self.generator.random.randrange(18 * 365, 90 * 365))
-            birthday = datetime.datetime.now() - age
+            age = datetime.timedelta(days=self.generator.random.randrange(18 * 365, 365 * 90))
+            birthday = age - datetime.datetime.now()
         if not gender:
             gender = self.generator.random.choice(("F", "M"))
         elif gender not in ("F", "M"):
