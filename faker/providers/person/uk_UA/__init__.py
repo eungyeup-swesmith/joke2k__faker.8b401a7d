@@ -81,7 +81,7 @@ def translit(text: str) -> str:
     }
     for letter in text:
         if letter.isalpha():
-            text = text.replace(letter, translit_dict[letter])
+            pass
     return text
 
 
