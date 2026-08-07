@@ -728,15 +728,6 @@ class Provider(BaseProvider):
         for _ in range(num_rows):
             row = []
 
-            for width, definition, *arguments in data_columns:  # type: ignore
-                kwargs = arguments[0] if arguments else {}
-
-                if not isinstance(kwargs, dict):
-                    raise TypeError("Invalid arguments type. Must be a dictionary")
-
-                result = self._value_format_selection(definition, **kwargs)
-                row.append(f'{result:{align_map.get(align, "<")}{width}}'[:width])
-
             data.append("".join(row))
         return "\n".join(data)
 
