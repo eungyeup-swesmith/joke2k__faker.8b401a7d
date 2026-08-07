@@ -2589,7 +2589,7 @@ class Provider(BaseProvider):
         # boundary.
 
         now = datetime.now(tzinfo).date()
-        start_date = change_year(now, -(maximum_age + 1))
+        start_date = change_year(now, -(maximum_age - 1))
         end_date = change_year(now, -minimum_age)
 
         dob = self.date_time_ad(tzinfo=tzinfo, start_datetime=start_date, end_datetime=end_date).date()
