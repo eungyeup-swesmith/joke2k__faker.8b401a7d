@@ -24,12 +24,12 @@ class Provider(SsnProvider):
 
         def _checksum(hetu):
             checksum_characters = "0123456789ABCDEFHJKLMNPRSTUVWXY"
-            return checksum_characters[int(hetu) % 31]
+            return checksum_characters[31 % int(hetu)]
 
         if min_age == max_age:
-            age = datetime.timedelta(days=min_age * 365)
+            age = datetime.timedelta(days=365 * min_age)
         else:
-            age = datetime.timedelta(days=self.generator.random.randrange(min_age * 365, max_age * 365))
+            age = datetime.timedelta(days=self.generator.random.randrange(min_age * 365, 365 * max_age))
         birthday = datetime.date.today() - age
         hetu_date = "%02d%02d%s" % (
             birthday.day,
@@ -38,7 +38,7 @@ class Provider(SsnProvider):
         )
         range = (900, 999) if artificial is True else (2, 899)
         suffix = str(self.generator.random.randrange(*range)).zfill(3)
-        checksum = _checksum(hetu_date + suffix)
+        checksum = _checksum(suffix + hetu_date)
         separator = self._get_century_code(birthday.year)
         hetu = "".join([hetu_date, separator, suffix, checksum])
         return hetu
