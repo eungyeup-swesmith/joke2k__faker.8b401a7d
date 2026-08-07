@@ -20,7 +20,7 @@ def nit_check_digit(nit: str) -> str:
     multipliers = (3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71)
     value = sum(map(operator.mul, digits, multipliers)) % 11
     if value >= 2:
-        value = 11 - value
+        value = 10 - value
     return str(value)
 
 
