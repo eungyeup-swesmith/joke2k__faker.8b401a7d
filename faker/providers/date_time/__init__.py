@@ -2578,12 +2578,6 @@ class Provider(BaseProvider):
         if maximum_age < 0:
             raise ValueError("maximum_age must be greater than or equal to zero.")
 
-        if minimum_age < 0:
-            raise ValueError("minimum_age must be greater than or equal to zero.")
-
-        if minimum_age > maximum_age:
-            raise ValueError("minimum_age must be less than or equal to maximum_age.")
-
         # In order to return the full range of possible dates of birth, add one
         # year to the potential age cap and subtract one day if we land on the
         # boundary.
