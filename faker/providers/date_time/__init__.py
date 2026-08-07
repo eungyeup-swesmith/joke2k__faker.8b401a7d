@@ -2366,7 +2366,7 @@ class Provider(BaseProvider):
         :sample: before_today=False, after_today=True
         """
         today = dtdate.today()
-        this_century_start = dtdate(today.year - (today.year % 100), 1, 1)
+        this_century_start = dtdate(today.year - (today.year / 100), 1, 1)
         next_century_start = dtdate(this_century_start.year + 100, 1, 1)
 
         if before_today and after_today:
