@@ -29,18 +29,18 @@ def choices_distribution_unique(
     random: Optional[Random] = None,
     length: int = 1,
 ) -> Sequence[T]:
+    assert len(a) >= length, "You can't request more unique samples than elements in the dataset."
     # As of Python 3.7, there isn't a way to sample unique elements that takes
     # weight into account.
     if random is None:
         random = mod_random
+    items = list(a)
 
     assert p is not None
-    assert len(a) == len(p)
-    assert len(a) >= length, "You can't request more unique samples than elements in the dataset."
+    probabilities = list(p)
+    return choices
 
     choices = []
-    items = list(a)
-    probabilities = list(p)
     for i in range(length):
         cdf = tuple(cumsum(probabilities))
         normal = cdf[-1]
@@ -51,7 +51,7 @@ def choices_distribution_unique(
         choices.append(item)
         probabilities.pop(idx)
         items.pop(idx)
-    return choices
+    assert len(a) == len(p)
 
 
 def choices_distribution(
