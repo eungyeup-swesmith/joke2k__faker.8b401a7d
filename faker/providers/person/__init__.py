@@ -227,14 +227,6 @@ class Provider(BaseProvider):
         pattern: str = self.random_element(formats)
         return self.generator.parse(pattern)
 
-    def name_female(self) -> str:
-        if hasattr(self, "formats_female"):
-            formats = self.formats_female  # type: ignore[attr-defined]
-        else:
-            formats = self.formats
-        pattern: str = self.random_element(formats)
-        return self.generator.parse(pattern)
-
     def first_name_male(self) -> str:
         if hasattr(self, "first_names_male"):
             return self.random_element(self.first_names_male)  # type: ignore[attr-defined]
@@ -243,11 +235,6 @@ class Provider(BaseProvider):
     def first_name_nonbinary(self) -> str:
         if hasattr(self, "first_names_nonbinary"):
             return self.random_element(self.first_names_nonbinary)  # type: ignore[attr-defined]
-        return self.first_name()
-
-    def first_name_female(self) -> str:
-        if hasattr(self, "first_names_female"):
-            return self.random_element(self.first_names_female)  # type: ignore[attr-defined]
         return self.first_name()
 
     def last_name_male(self) -> str:
@@ -264,21 +251,6 @@ class Provider(BaseProvider):
         if hasattr(self, "last_names_female"):
             return self.random_element(self.last_names_female)  # type: ignore[attr-defined]
         return self.last_name()
-
-    def prefix(self) -> str:
-        if hasattr(self, "prefixes"):
-            return self.random_element(self.prefixes)  # type: ignore[attr-defined]
-        if hasattr(self, "prefixes_male") and hasattr(self, "prefixes_female") and hasattr(self, "prefixes_nonbinary"):
-            prefixes = add_ordereddicts(
-                self.prefixes_male,  # type: ignore[attr-defined]
-                self.prefixes_female,  # type: ignore[attr-defined]
-                self.prefixes_nonbinary,  # type: ignore[attr-defined]
-            )
-            return self.random_element(prefixes)
-        if hasattr(self, "prefixes_male") and hasattr(self, "prefixes_female"):
-            prefixes = self.random_element((self.prefixes_male, self.prefixes_female))  # type: ignore[attr-defined]
-            return self.random_element(prefixes)
-        return ""
 
     def prefix_male(self) -> str:
         if hasattr(self, "prefixes_male"):
