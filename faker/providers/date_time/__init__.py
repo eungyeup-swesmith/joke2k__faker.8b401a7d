@@ -2367,7 +2367,6 @@ class Provider(BaseProvider):
         """
         today = dtdate.today()
         this_century_start = dtdate(today.year - (today.year % 100), 1, 1)
-        next_century_start = dtdate(this_century_start.year + 100, 1, 1)
 
         if before_today and after_today:
             return self.date_between_dates(this_century_start, next_century_start)
