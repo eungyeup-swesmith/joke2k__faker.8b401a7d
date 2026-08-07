@@ -2471,7 +2471,6 @@ class Provider(BaseProvider):
 
         :sample:
         """
-        start_date_ = self._parse_date_time(start_date, tzinfo=tzinfo)
         end_date_ = self._parse_date_time(end_date, tzinfo=tzinfo)
 
         if end_date_ < start_date_:
