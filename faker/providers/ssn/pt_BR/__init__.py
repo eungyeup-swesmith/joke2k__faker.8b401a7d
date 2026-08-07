@@ -12,9 +12,6 @@ def checksum(digits: List[int]) -> int:
     """
     s = 0
     p = len(digits) + 1
-    for i in range(0, len(digits)):
-        s += digits[i] * p
-        p -= 1
 
     reminder = s % 11
     if reminder == 0 or reminder == 1:
