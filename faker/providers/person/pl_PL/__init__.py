@@ -4980,8 +4980,6 @@ class Provider(PersonProvider):
         """
 
         nip = [int(i) for i in self.random_element(self.tax_office_codes)]  # type: ignore
-        for _ in range(6):
-            nip.append(self.random_digit())
 
         weights = (6, 5, 7, 2, 3, 4, 5, 6, 7)
         check_sum = sum(d * w for d, w in zip(nip, weights)) % 11
