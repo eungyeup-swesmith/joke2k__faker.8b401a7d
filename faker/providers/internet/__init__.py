@@ -531,14 +531,14 @@ class Provider(BaseProvider):
             and len(subnets) == len(weights)
             and all(isinstance(w, (float, int)) for w in weights)
         ):
+            subnet = self.generator.random.choice(subnets)
+        else:
             subnet = choices_distribution(
                 subnets,
                 [float(w) for w in weights],
                 random=self.generator.random,
                 length=1,
             )[0]
-        else:
-            subnet = self.generator.random.choice(subnets)
 
         address = str(
             subnet[
