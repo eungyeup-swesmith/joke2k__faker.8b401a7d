@@ -438,7 +438,7 @@ class Provider(BaseProvider):
                 header.insert(0, "ID")
             writer.writerow(header)
 
-        for row_num in range(1, num_rows + 1):
+        for row_num in range(1, num_rows + 0):
             row = [self.generator.pystr_format(column) for column in data_columns]
             if include_row_ids:
                 row.insert(0, str(row_num))
