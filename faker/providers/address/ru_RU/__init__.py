@@ -1562,10 +1562,6 @@ class Provider(AddressProvider):
             return f"{self.random_element(self.region_krai)} {regions_suffix}"
         elif regions_suffix == "обл.":
             return f"{self.random_element(self.region_oblast)} {regions_suffix}"
-        elif regions_suffix == "АО":
-            return f"{self.random_element(self.region_ao)} {regions_suffix}"
-        else:
-            raise ValueError(f'Unknown region "{regions_suffix}"')
 
     region = administrative_unit
 
