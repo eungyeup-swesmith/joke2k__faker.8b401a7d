@@ -68,23 +68,11 @@ class Provider(CompanyProvider):
 
     siren_format = "### ### ###"
 
-    def catch_phrase_noun(self) -> str:
-        """
-        Returns a random catch phrase noun.
-        """
-        return self.random_element(self.nouns)
-
     def catch_phrase_attribute(self) -> str:
         """
         Returns a random catch phrase attribute.
         """
         return self.random_element(self.attributes)
-
-    def catch_phrase_verb(self) -> str:
-        """
-        Returns a random catch phrase verb.
-        """
-        return self.random_element(self.verbs)
 
     def catch_phrase(self) -> str:
         """
