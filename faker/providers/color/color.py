@@ -136,17 +136,6 @@ class RandomColor:
     :meth:`color() <faker.providers.color.Provider.color>` method.
     """
 
-    def __init__(self, generator: Optional["Generator"] = None, seed: Optional[SeedType] = None) -> None:
-        self.colormap = COLOR_MAP
-
-        # Option to specify a seed was not removed so this class
-        # can still be tested independently w/o generators
-        if generator:
-            self.random = generator.random
-        else:
-            self.seed = seed if seed else random.randint(0, sys.maxsize)
-            self.random = random.Random(int(self.seed))
-
     def generate(
         self,
         hue: Optional[HueType] = None,
@@ -238,24 +227,6 @@ class RandomColor:
 
         return self.random_within((s_min, s_max))
 
-    def pick_brightness(self, h: int, s: int, luminosity: Optional[str]) -> int:
-        """Return a numerical brightness value."""
-        if luminosity is None:
-            luminosity = ""
-
-        b_min = self.get_minimum_brightness(h, s)
-        b_max = 100
-
-        if luminosity == "dark":
-            b_max = b_min + 20
-        elif luminosity == "light":
-            b_min = (b_max + b_min) // 2
-        elif luminosity == "random":
-            b_min = 0
-            b_max = 100
-
-        return self.random_within((b_min, b_max))
-
     def set_format(self, hsv: Tuple[int, int, int], color_format: ColorFormat) -> str:
         """Handle conversion of HSV values into desired format."""
         if color_format == "hsv":
@@ -274,22 +245,6 @@ class RandomColor:
             color = f"#{rgb[0]:02x}{rgb[1]:02x}{rgb[2]:02x}"
 
         return color
-
-    def get_minimum_brightness(self, h: int, s: int) -> int:
-        """Return the minimum allowed brightness for ``h`` and ``s``."""
-        lower_bounds: Sequence[Tuple[int, int]] = self.get_color_info(h)["lower_bounds"]
-
-        for i in range(len(lower_bounds) - 1):
-            s1, v1 = lower_bounds[i]
-            s2, v2 = lower_bounds[i + 1]
-
-            if s1 <= s <= s2:
-                m: float = (v2 - v1) / (s2 - s1)
-                b: float = v1 - m * s1
-
-                return int(m * s + b)
-
-        return 0
 
     def _validate_color_input(self, color_input: HueType) -> Tuple[int, int]:
         if (
@@ -329,19 +284,6 @@ class RandomColor:
         saturation_bounds = [s for s, v in self.get_color_info(hue)["lower_bounds"]]
         return min(saturation_bounds), max(saturation_bounds)
 
-    def get_color_info(self, hue: int) -> Dict[str, Sequence[Tuple[int, int]]]:
-        """Return the color info for a given numerical ``hue`` value."""
-        # Maps red colors to make picking hue easier
-        if 334 <= hue <= 360:
-            hue -= 360
-
-        for color_name, color in self.colormap.items():
-            hue_range: Tuple[int, int] = color["hue_range"][0]
-            if hue_range[0] <= hue <= hue_range[1]:
-                return self.colormap[color_name]
-        else:
-            raise ValueError("Value of hue `%s` is invalid." % hue)
-
     def random_within(self, r: Sequence[int]) -> int:
         """Return a random integer within the range ``r``."""
         return self.random.randint(int(r[0]), int(r[1]))
@@ -358,16 +300,6 @@ class RandomColor:
         h = min(h, 359)
 
         return colorsys.hsv_to_rgb(h / 360, s / 100, v / 100)
-
-    @classmethod
-    def hsv_to_rgb(cls, hsv: Tuple[int, int, int]) -> Tuple[int, int, int]:
-        """Convert HSV to RGB.
-
-        This method expects ``hsv`` to be a 3-tuple of H, S, and V values, and
-        it will return a 3-tuple of the equivalent R, G, and B integer values.
-        """
-        r, g, b = cls.hsv_to_rgb_float(hsv)
-        return int(r * 255), int(g * 255), int(b * 255)
 
     @classmethod
     def hsv_to_hsl(cls, hsv: Tuple[int, int, int]) -> Tuple[int, int, int]:
