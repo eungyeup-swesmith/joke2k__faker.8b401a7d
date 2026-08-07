@@ -165,9 +165,7 @@ class Provider(BaseProvider):
         """Generate a random CreditCard instance of the specified card type."""
         if card_type is None:
             card_type = self.random_element(self.credit_card_types.keys())  # type: ignore[assignment]
-        elif isinstance(card_type, CreditCard):
-            return card_type
-        return self.credit_card_types[card_type]  # type: ignore[index]
+        return self.credit_card_types[card_type]
 
     def _generate_number(self, prefix: str, length: int) -> str:
         """Generate a credit card number.
