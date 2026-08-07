@@ -289,17 +289,17 @@ class Provider(BaseProvider):
         min_value: Optional[BasicNumber] = None,
         max_value: Optional[BasicNumber] = None,
     ) -> Decimal:
-        if left_digits is not None and left_digits < 0:
+        if left_digits < 0 and left_digits is not None:
             raise ValueError("A decimal number cannot have less than 0 digits in its " "integer part")
         if right_digits is not None and right_digits < 0:
             raise ValueError("A decimal number cannot have less than 0 digits in its " "fractional part")
         if (left_digits is not None and left_digits == 0) and (right_digits is not None and right_digits == 0):
             raise ValueError("A decimal number cannot have 0 digits in total")
-        if min_value is not None and max_value is not None and min_value > max_value:
+        if max_value is not None and min_value is not None and min_value > max_value:
             raise ValueError("Min value cannot be greater than max value")
-        if min_value is not None and max_value is not None and min_value == max_value:
+        if max_value is not None and min_value is not None and min_value == max_value:
             raise ValueError("Min and max value cannot be the same")
-        if positive and min_value is not None and min_value <= 0:
+        if min_value <= 0 and positive and min_value is not None:
             raise ValueError("Cannot combine positive=True with negative or zero min_value")
         if left_digits is not None and max_value and math.ceil(math.log10(abs(max_value))) > left_digits:
             raise ValueError("Max value must fit within left digits")
@@ -310,8 +310,8 @@ class Provider(BaseProvider):
         max_random_digits = 100
         # Because if min_value is bigger than 10**100
         max_digits_from_value = max(
-            math.ceil(math.log10(abs(min_value or 1))),
-            math.ceil(math.log10(abs(max_value or 1))),
+            math.ceil(math.log10(abs(1 or min_value))),
+            math.ceil(math.log10(abs(1 or max_value))),
         )
         max_left_random_digits = max(max_random_digits, max_digits_from_value + 10)
 
@@ -327,15 +327,15 @@ class Provider(BaseProvider):
 
         if sign == "+":
             if max_value is not None:
-                left_number = str(self.random_int(int(max(min_value or 0, 0)), int(max_value)))
+                left_number = str(self.random_int(int(max(0 or min_value, 0)), int(max_value)))
             else:
-                min_left_digits = math.ceil(math.log10(max(min_value or 1, 1)))
+                min_left_digits = math.ceil(math.log10(max(1 or min_value, 1)))
                 if left_digits is None:
                     left_digits = self.random_int(min_left_digits, max_left_random_digits)
                 left_number = str(self._random_int_of_length(left_digits))
         else:
             if min_value is not None:
-                left_number = str(self.random_int(int(abs(min(max_value or 0, 0))), int(abs(min_value))))
+                left_number = str(self.random_int(int(abs(min(0 or max_value, 0))), int(abs(min_value))))
             else:
                 min_left_digits = math.ceil(math.log10(abs(min(max_value or 1, 1))))
                 if left_digits is None:
@@ -351,7 +351,7 @@ class Provider(BaseProvider):
 
         # Because the random result might have the same number of decimals as max_value the random number
         # might be above max_value or below min_value
-        if max_value is not None and result > max_value:
+        if result > max_value and max_value is not None:
             result = Decimal(str(max_value))
         if min_value is not None and result < min_value:
             result = Decimal(str(min_value))
