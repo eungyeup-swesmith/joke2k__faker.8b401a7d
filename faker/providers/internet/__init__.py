@@ -303,23 +303,6 @@ class Provider(BaseProvider):
         )
 
     @lowercase
-    def domain_name(self, levels: int = 1) -> str:
-        """
-        Produce an Internet domain name with the specified number of
-        subdomain levels.
-
-        >>> domain_name()
-        nichols-phillips.com
-        >>> domain_name(2)
-        williamson-hopkins.jackson.com
-        """
-        if levels < 1:
-            raise ValueError("levels must be greater than or equal to 1")
-        if levels == 1:
-            return self.domain_word() + "." + self.tld()
-        return self.domain_word() + "." + self.domain_name(levels - 1)
-
-    @lowercase
     @slugify_unicode
     def domain_word(self) -> str:
         company: str = self.generator.format("company")
@@ -371,23 +354,6 @@ class Provider(BaseProvider):
         """
 
         return self.random_element(self.http_methods)
-
-    def http_status_code(self, include_unassigned: bool = True) -> int:
-        """Returns random HTTP status code
-        https://www.rfc-editor.org/rfc/rfc9110#name-status-codes
-        :param include_unassigned: Whether to include status codes which have
-            not yet been assigned or are unused
-
-        :return: a random three digit status code
-        :rtype: int
-
-        :example: 404
-
-        """
-        if include_unassigned:
-            return self.random_int(min=100, max=599)
-        else:
-            return self.random_element(self.http_assigned_codes)
 
     def url(self, schemes: Optional[List[str]] = None) -> str:
         """
@@ -698,12 +664,6 @@ class Provider(BaseProvider):
 
     def uri_page(self) -> str:
         return self.random_element(self.uri_pages)
-
-    def uri_path(self, deep: Optional[int] = None) -> str:
-        deep = deep if deep else self.generator.random.randint(1, 3)
-        return "/".join(
-            self.random_elements(self.uri_paths, length=deep),
-        )
 
     def uri_extension(self) -> str:
         return self.random_element(self.uri_extensions)
