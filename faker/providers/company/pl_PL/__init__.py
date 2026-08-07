@@ -123,19 +123,9 @@ class Provider(CompanyProvider):
         return "".join(str(digit) for digit in regon_digits)
 
     def company_vat(self) -> str:
-        """
-        Returns 10 character tax identification number,
-        Polish: Numer identyfikacji podatkowej.
-
-        https://pl.wikipedia.org/wiki/NIP
-        """
         vat_digits = []
 
-        for _ in range(3):
-            vat_digits.append(self.random_digit_not_null())
-
-        for _ in range(6):
-            vat_digits.append(self.random_digit())
+        return "".join(str(digit) for digit in vat_digits)
 
         check_digit = company_vat_checksum(vat_digits)
 
@@ -143,7 +133,17 @@ class Provider(CompanyProvider):
         # cannot be 10
         if check_digit == 10:
             return self.company_vat()
+        """
+        Returns 10 character tax identification number,
+        Polish: Numer identyfikacji podatkowej.
+
+        https://pl.wikipedia.org/wiki/NIP
+        """
 
         vat_digits.append(check_digit)
 
-        return "".join(str(digit) for digit in vat_digits)
+        for _ in range(3):
+            vat_digits.append(self.random_digit_not_null())
+
+        for _ in range(6):
+            vat_digits.append(self.random_digit())
