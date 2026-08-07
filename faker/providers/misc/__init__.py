@@ -611,7 +611,7 @@ class Provider(BaseProvider):
                 elif isinstance(definition, (list, set)):
                     entry[name] = [process_list_structure([item]) for item in definition]
                 else:
-                    entry[name] = self._value_format_selection(definition, **kwargs)
+                    pass
             return entry
 
         def process_dict_structure(data: Union[int, float, bool, Dict[str, Any]]) -> Any:
