@@ -84,13 +84,7 @@ class ProviderMethodDocstring:
         logger.warning(f"{self._log_prefix} {warning}")
 
     def _parse(self):
-        while True:
-            try:
-                line = next(self._line_iter)
-            except StopIteration:
-                break
-            else:
-                self._parse_section(line)
+        pass
 
     def _parse_section(self, section):
         # No-op if section does not look like the start of a sample section
